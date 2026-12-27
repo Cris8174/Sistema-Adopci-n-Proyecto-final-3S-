@@ -1,0 +1,182 @@
+package adopcion.modelo.modulo1;
+
+import adopcion.utilitario.Lista;
+import adopcion.utilitario.Valida;
+
+public class Adoptante extends Persona {
+    // Atributos propios
+    private int tipoVivienda;
+    private double espacioInterior;
+    private double espacioExterior;
+    private int horasFueraCasa;
+    private boolean experienciaMascotas;
+    private int tipoMascotaAnterior;
+    private double presupuesto;
+    private int numeroHijos;
+    private int estadoPerfil;
+    private String respuestaSeguridad;
+
+    // Constructor
+    public Adoptante(String cedula, String nombreCompleto, String telefono,
+                     String contrasena, int tipoVivienda,
+                     double espacioInterior, double espacioExterior,
+                     int horasFueraCasa, boolean experienciaMascotas,
+                     int tipoMascotaAnterior, double presupuesto,
+                     int numeroHijos, String respuestaSeguridad) {
+        super(cedula, nombreCompleto, telefono, contrasena);
+        this.tipoVivienda = tipoVivienda;
+        this.espacioInterior = espacioInterior;
+        this.espacioExterior = espacioExterior;
+        this.horasFueraCasa = horasFueraCasa;
+        this.experienciaMascotas = experienciaMascotas;
+        this.tipoMascotaAnterior = tipoMascotaAnterior;
+        this.presupuesto = presupuesto;
+        this.numeroHijos = numeroHijos;
+        this.respuestaSeguridad = respuestaSeguridad;
+        this.estadoPerfil = 1;
+    }
+
+    // Getters
+    public int getTipoVivienda() {
+        return tipoVivienda;
+    }
+
+    public double getEspacioInterior() {
+        return espacioInterior;
+    }
+
+    public double getEspacioExterior() {
+        return espacioExterior;
+    }
+
+    public int getHorasFueraCasa() {
+        return horasFueraCasa;
+    }
+
+    public boolean isExperienciaMascotas() {
+        return experienciaMascotas;
+    }
+
+    public int getTipoMascotaAnterior() {
+        return tipoMascotaAnterior;
+    }
+
+    public double getPresupuesto() {
+        return presupuesto;
+    }
+
+    public int getNumeroHijos() {
+        return numeroHijos;
+    }
+
+    public int getEstadoPerfil() {
+        return estadoPerfil;
+    }
+
+    public String getRespuestaSeguridad() {
+        return respuestaSeguridad;
+    }
+
+    // Setters
+    public void setTipoVivienda(int tipoVivienda) {
+        this.tipoVivienda = tipoVivienda;
+    }
+
+    public void setEspacioInterior(double espacioInterior) {
+        this.espacioInterior = espacioInterior;
+    }
+
+    public void setEspacioExterior(double espacioExterior) {
+        this.espacioExterior = espacioExterior;
+    }
+
+    public void setHorasFueraCasa(int horasFueraCasa) {
+        this.horasFueraCasa = horasFueraCasa;
+    }
+
+    public void setExperienciaMascotas(boolean experienciaMascotas) {
+        this.experienciaMascotas = experienciaMascotas;
+    }
+
+    public void setTipoMascotaAnterior(int tipoMascotaAnterior) {
+        this.tipoMascotaAnterior = tipoMascotaAnterior;
+    }
+
+    public void setPresupuesto(double presupuesto) {
+        this.presupuesto = presupuesto;
+    }
+
+    public void setNumeroHijos(int numeroHijos) {
+        this.numeroHijos = numeroHijos;
+    }
+
+    public void setEstadoPerfil(int estadoPerfil) {
+        this.estadoPerfil = estadoPerfil;
+    }
+
+    public void setRespuestaSeguridad(String respuestaSeguridad) {
+        this.respuestaSeguridad = respuestaSeguridad;
+    }
+
+    // Método para mostrar información
+    public void mostrarInformacion() {
+        System.out.println("\n\n--- PERFIL DEL ADOPTANTE ---");
+        System.out.println("Cédula: " + cedula);
+        System.out.println("Nombre: " + nombreCompleto);
+        System.out.println("Teléfono: " + telefono);
+
+        String vivienda;
+        if (tipoVivienda == 1) {
+            vivienda = "Casa";
+        } else if (tipoVivienda == 2) {
+            vivienda = "Departamento";
+        } else {
+            vivienda = "Hacienda";
+        }
+        System.out.println("Tipo de vivienda: " + vivienda);
+
+        System.out.println("Espacio interior: " + espacioInterior + " m2");
+        System.out.println("Espacio exterior: " + espacioExterior + " m2");
+        System.out.println("Horas fuera de casa: " + horasFueraCasa);
+
+        String experiencia = experienciaMascotas ? "Sí" : "No";
+        System.out.println("Experiencia con mascotas: " + experiencia);
+
+        String tipoMascota;
+        if (tipoMascotaAnterior == 1) {
+            tipoMascota = "Perro";
+        } else if (tipoMascotaAnterior == 2) {
+            tipoMascota = "Gato";
+        } else {
+            tipoMascota = "Ninguna";
+        }
+        System.out.println("Mascota anterior: " + tipoMascota);
+
+        System.out.println("Presupuesto: " + presupuesto);
+        System.out.println("Niños menores de 15 años: " + numeroHijos);
+        System.out.println("Respuesta de seguridad: " + respuestaSeguridad);
+
+        String estado;
+        if (estadoPerfil == 1) {
+            estado = "Activo";
+        } else if (estadoPerfil == 2) {
+            estado = "Inactivo";
+        } else {
+            estado = "Inhabilitado";
+        }
+        System.out.println("Estado del perfil: " + estado);
+    }
+
+    public static void mVivienda() {
+        System.out.println("\n\n--- TIPO DE VIVIENDA ---");
+        System.out.println("1. Casa");
+        System.out.println("2. Departamento");
+        System.out.println("3. Hacienda");
+    }
+
+    public static void mMascota() {
+        System.out.println("\n\n--- TIPO DE MASCOTA ---");
+        System.out.println("1. Perro");
+        System.out.println("2. Gato");
+    }
+}
