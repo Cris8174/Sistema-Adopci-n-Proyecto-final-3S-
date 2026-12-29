@@ -7,12 +7,12 @@ public class AceptacionTermino {
     private String cedulaAdoptante;
     private String codigoMascota;
     private boolean aceptacionTerminos;
-    private String fechaAceptacion;
+    private LocalDateTime fechaAceptacion;;
 
     public AceptacionTermino(String cedulaAdoptante, String codigoMascota) {
         this.cedulaAdoptante = cedulaAdoptante;
         this.codigoMascota = codigoMascota;
-        this.fechaAceptacion = LocalDateTime.now().toString();
+        this.fechaAceptacion = LocalDateTime.now();
         this.aceptacionTerminos = false;
     }
 
@@ -40,9 +40,7 @@ public class AceptacionTermino {
         this.aceptacionTerminos = aceptacionTerminos;
     }
 
-    public String getFechaAceptacion() {
-        return fechaAceptacion;
-    }
+    public LocalDateTime getFechaAceptacion() {return fechaAceptacion;}
 
     public void registrarAceptacion(String respuesta) {
         if (respuesta.equalsIgnoreCase("si")) {

@@ -21,6 +21,9 @@ public class Lista {
     private static ArrayList<Devolucion> devoluciones = new ArrayList<>();
     private static ArrayList<CitaSeguimiento> citas = new ArrayList<>();
 
+    // Meses en los que se realiza el seguimiento
+    private static final int[] MESESEGUIMIENTO = {3, 6, 12};
+
     // Getters para que cualquier módulo acceda a las listas
     public static ArrayList<Adoptante> getAdoptantes() {
         return adoptantes;
@@ -49,6 +52,8 @@ public class Lista {
     public static ArrayList<CitaSeguimiento> getCitas() {
         return citas;
     }
+
+    public static int[] getMesesSeguimiento() { return MESESEGUIMIENTO; }
 
     // Métodos de búsqueda centralizados (así no los repiten en cada clase)
     public static Adoptante buscarAdoptante(String cedula) {

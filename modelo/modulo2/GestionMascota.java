@@ -17,6 +17,7 @@ import adopcion.utilitario.Valida;
 import adopcion.modelo.modulo1.Adoptante;
 import adopcion.modelo.modulo1.GestionAdoptante;
 import adopcion.modelo.modulo4.AceptacionTermino;
+import adopcion.modelo.modulo4.CitaSeguimiento;
 
 public class GestionMascota {
     private Scanner sc = new Scanner(System.in);
@@ -399,10 +400,17 @@ public class GestionMascota {
         Lista.getAdopcion().add(aceptacion);
         mascota.setEstado(2);
 
+        CitaSeguimiento.registrarCitasAutomaticas(
+                Lista.getCitas(),
+                cedulaAdoptante,
+                codigoMascota,
+                aceptacion.getFechaAceptacion().toLocalDate()
+        );
+
         System.out.println("\n¡Adopción realizada exitosamente!");
         System.out.println("\nAdoptante: " + adoptante.getNombreCompleto());
         System.out.println("\nMascota: " + mascota.getNombre());
         System.out.println("\nCódigo de mascota: " + mascota.getCodigoM());
-        System.out.println("\nFecha de aceptación: " + aceptacion.getFechaAceptacion());
+        System.out.println("\nFecha de aceptación: " + aceptacion.getFechaAceptacion().toLocalDate());
     }
 }

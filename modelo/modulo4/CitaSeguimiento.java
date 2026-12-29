@@ -1,5 +1,6 @@
 package adopcion.modelo.modulo4;
 
+import adopcion.utilitario.Lista;
 import adopcion.utilitario.Valida;
 
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ public class CitaSeguimiento  {
     private LocalDate fechaCita;
     private String observaciones = "";
     private String estadoCita = "Sin programar";
+    private int numeroReprogramaciones = 0;
 
     public CitaSeguimiento(String cedulaAdoptante, String codigoMascota, int tipoCita, LocalDate fechaCita, String observaciones) {
         this.cedulaAdoptante = cedulaAdoptante;
@@ -77,6 +79,14 @@ public class CitaSeguimiento  {
         this.estadoCita = estadoCita;
     }
 
+    public int getNumeroReprogramaciones() {
+        return numeroReprogramaciones;
+    }
+
+    public void setNumeroReprogramaciones(int numeroReprogramaciones) {
+        this.numeroReprogramaciones = numeroReprogramaciones;
+    }
+
     public boolean registrarCita(ArrayList<CitaSeguimiento> citas) {
         for (CitaSeguimiento cita : citas) {
             if (cita.getCedulaAdoptante().equals(cedulaAdoptante) && cita.getFechaCita().equals(fechaCita)) {
@@ -90,23 +100,52 @@ public class CitaSeguimiento  {
         return true;
     }
 
-    public CitaSeguimiento consultarCita(ArrayList<CitaSeguimiento> citas, String cedulaAdoptante, String codigoMascota, String fechaCita) {
-        LocalDate fechaBuscada = LocalDate.parse(fechaCita);
+    public static void registrarCitasAutomaticas( ArrayList<CitaSeguimiento> citas, String cedulaAdoptante, String codigoMascota, LocalDate fechaAdopcion) {
+        for (int mes : Lista.getMesesSeguimiento()) {
+
+            LocalDate fechaCita = fechaAdopcion.plusMonths(mes);
+
+            CitaSeguimiento nuevaCita = new CitaSeguimiento(
+                    cedulaAdoptante,
+                    codigoMascota,
+                    mes,
+                    fechaCita,
+                    "Seguimiento automático de adopción"
+            );
+
+            nuevaCita.registrarCita(citas);
+        }
+    }
+
+    // Consulta de seguimiento automatica
+    public CitaSeguimiento consultarProximaCita(ArrayList<CitaSeguimiento> citas, String cedulaAdoptante, String codigoMascota) {
+
+        CitaSeguimiento proximaCita = null;
 
         for (CitaSeguimiento cita : citas) {
-            if (cita.getCedulaAdoptante().equals(cedulaAdoptante)
-                    && cita.getCodigoMascota().equals(codigoMascota)
-                    && cita.getFechaCita().equals(fechaBuscada)) {
-                System.out.println("\nCita encontrada");
-                System.out.println("\nFecha: " + cita.getFechaCita());
-                System.out.println("\nPróxima cita: " + cita.getFechaproximaCita());
-                System.out.println("\nEstado: " + cita.getEstadoCita());
-                System.out.println("\nObservaciones: " + cita.getObservaciones());
-                return cita;
+
+            if (cita.getCedulaAdoptante().equals(cedulaAdoptante) && cita.getCodigoMascota().equalsIgnoreCase(codigoMascota) && cita.getFechaCita() != null
+                    && !cita.getFechaCita().isBefore(LocalDate.now()) && (cita.getEstadoCita().equals("Programada") || cita.getEstadoCita().equals("Reprogramada"))) {
+
+                if (proximaCita == null || cita.getFechaCita().isBefore(proximaCita.getFechaCita())) {
+                    proximaCita = cita;
+                }
             }
         }
-        System.out.println("\nError: La cita especificada no existe en el sistema.");
-        return null;
+
+        if (proximaCita != null) {
+
+            System.out.println("\n--- TU PROXIMA CITA DE SEGUIMIENTO ---");
+            System.out.println("Mascota: " + proximaCita.getCodigoMascota());
+            System.out.println("Fecha: " + proximaCita.getFechaCita());
+            System.out.println("Seguimiento: " + proximaCita.getTipoCita() + " meses");
+            System.out.println("Estado: " + proximaCita.getEstadoCita());
+
+        } else {
+            System.out.println("No tienes citas de seguimiento pendientes.");
+        }
+
+        return proximaCita;
     }
 
     public void actualizarCita(ArrayList<CitaSeguimiento> citas, String cedulaAdoptante, String codigoMascota, String fechaCita) {
