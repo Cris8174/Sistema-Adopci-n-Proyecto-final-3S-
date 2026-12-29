@@ -109,6 +109,52 @@ public class Valida {
         return valor;
     }
 
+    public static String validacedula(String mensaje) {
+        String valor;
+        int pro;
+        int tre;
+        boolean ult;
+
+        do {
+            System.out.print(mensaje + ": ");
+            valor = sc.nextLine();
+            int posicion;
+            int suma1=0;
+            int suma2=0;
+            ult=true;
+
+            if (valor == null || valor.trim().isEmpty()) {
+                System.out.println("Error: El dato no puede estar vacío.");}
+            else if (!valor.matches("[0-9]{10}")) {
+                System.out.println("Error: Debe ingresar exactamente 10 dígitos numéricos.");}
+            else { pro = Integer.parseInt(valor.substring (0, 2));
+                tre = Integer.parseInt(valor.substring (2, 3));
+                if(pro<1|| pro>24){
+                    System.out.println("Error: Los primeros numeros deben corresponder al numero de una provincia del Ecuador");}
+                if(tre<6){
+                    System.out.println("Error: El numero deben ser un numero entre 0 o 6");
+                    System.out.println("Solo se acepta las personas naturales");}
+                for (int i = 0; i < 10; i=i+2) {
+                    posicion=Integer.parseInt(valor.substring (i, i+1));
+                    posicion=posicion*2;
+                    if (posicion>9){
+                        posicion=posicion-9;
+                    }
+                    suma1+=posicion;}
+                for (int i = 1; i < 10; i=i+2) {
+                    posicion=Integer.parseInt(valor.substring (i, i+1));
+                    suma2+=posicion;}
+                int resultado=10-((suma1+suma2)%10);
+                if (resultado==10){
+                    resultado=0;}
+                if (resultado!=Integer.parseInt(valor.substring (9))){
+                    ult=false;}
+            }
+
+        } while (valor == null || valor.trim().isEmpty() || !valor.matches("[0-9]{10}")||pro<1|| pro>24||tre<6||!ult);
+        return valor;
+    }
+
     public static int leerIntervalo(String mensaje, int minimo, int maximo) {
         int valor;
 
