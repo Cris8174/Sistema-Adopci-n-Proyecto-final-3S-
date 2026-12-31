@@ -104,8 +104,10 @@ public class Valida {
         String respuesta;
 
         do {
-            System.out.println(mensaje);
             respuesta = leerString(mensaje).trim();
+            if (respuesta.equalsIgnoreCase("sí")) {
+                respuesta = "si";
+            }
 
             if (!respuesta.equalsIgnoreCase("si") && !respuesta.equalsIgnoreCase("no")) {
                 System.out.println("Ingrese lo solicitado (si/no).");
@@ -135,50 +137,50 @@ public class Valida {
         return valor;
     }
 
-    public static String validacedula(String mensaje) {
-        String valor;
-        int pro;
-        int tre;
-        boolean ult;
+    public static boolean esCedulaValida(String cedula) {
+        if (cedula== null || !cedula.matches("[0-9]{10}")) {
+            return false;
+        }
 
-        do {
-            System.out.print(mensaje + ": ");
-            valor = sc.nextLine();
-            int posicion;
-            int suma1=0;
-            int suma2=0;
-            ult=true;
+        int provincia = Integer.parseInt(cedula.substring(0, 2));
+        if ((provincia < 1 || provincia > 24) && provincia != 30) {
+            return false;
+        }
+        if (cedula.charAt(2) > '5') {
+            return false;
+        }
 
-            if (valor == null || valor.trim().isEmpty()) {
-                System.out.println("Error: El dato no puede estar vacío.");}
-            else if (!valor.matches("[0-9]{10}")) {
-                System.out.println("Error: Debe ingresar exactamente 10 dígitos numéricos.");}
-            else { pro = Integer.parseInt(valor.substring (0, 2));
-                tre = Integer.parseInt(valor.substring (2, 3));
-                if(pro<1|| pro>24){
-                    System.out.println("Error: Los primeros numeros deben corresponder al numero de una provincia del Ecuador");}
-                if(tre<6){
-                    System.out.println("Error: El numero deben ser un numero entre 0 o 6");
-                    System.out.println("Solo se acepta las personas naturales");}
-                for (int i = 0; i < 10; i=i+2) {
-                    posicion=Integer.parseInt(valor.substring (i, i+1));
-                    posicion=posicion*2;
-                    if (posicion>9){
-                        posicion=posicion-9;
-                    }
-                    suma1+=posicion;}
-                for (int i = 1; i < 10; i=i+2) {
-                    posicion=Integer.parseInt(valor.substring (i, i+1));
-                    suma2+=posicion;}
-                int resultado=10-((suma1+suma2)%10);
-                if (resultado==10){
-                    resultado=0;}
-                if (resultado!=Integer.parseInt(valor.substring (9))){
-                    ult=false;}
+        int suma = 0;
+        for (int i = 0; i < 9; i++) {
+            int digito = cedula.charAt(i) - '0';
+            if (i % 2 == 0) {
+                digito = digito * 2;
+                if (digito > 9) {
+                    digito = digito - 9;
+                }
             }
+            suma += digito;
+        }
+        int verificador = (10 - suma % 10) % 10;
+        return verificador == cedula.charAt(9) - '0';
+    }
 
-        } while (valor == null || valor.trim().isEmpty() || !valor.matches("[0-9]{10}")||pro<1|| pro>24||tre<6||!ult);
-        return valor;
+    public static String leerCedula(String mensaje) {
+        String cedula = leerDiezDigitos(mensaje);
+        while (!esCedulaValida(cedula)) {
+            System.out.println("Error: La cédula no es válida. Revise los números ingresados.");
+            cedula = leerDiezDigitos(mensaje);
+        }
+        return cedula;
+    }
+
+    public static String leerTelefono(String mensaje) {
+        String telefono = leerDiezDigitos(mensaje);
+        while (!telefono.startsWith("09")) {
+            System.out.println("Error: El teléfono celular debe empezar con 09.");
+            telefono = leerDiezDigitos(mensaje);
+        }
+        return telefono;
     }
 
     public static int leerIntervalo(String mensaje, int minimo, int maximo) {
@@ -225,5 +227,19 @@ public class Valida {
         } while (valor == null || valor.trim().isEmpty() || valor.length() > 150);
 
         return valor;
+    }
+
+    public static LocalDate leerFecha(String mensaje,int mes) {
+        while (true) {
+            try {
+                LocalDate fecha=LocalDate.parse(leerString(mensaje).trim());
+                LocalDate hoy=LocalDate.now();
+                if (!fecha.isBefore(hoy)&&!fecha.isAfter(hoy.plusMonths(mes))) {
+                    return fecha;}
+                System.out.println("Error: Fecha no válida. Fecha pasada o muy lejana");
+            } catch (DateTimeParseException e) {
+                System.out.println("Error: Fecha no válida. Use el formato AAAA-MM-DD, por ejemplo 2027-05-20.");
+            }
+        }
     }
 }
