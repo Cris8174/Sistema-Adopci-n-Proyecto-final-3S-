@@ -1,6 +1,8 @@
 package adopcion.utilitario;
 
 import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 public class Valida {
     private static Scanner sc = new Scanner(System.in);
@@ -74,12 +76,36 @@ public class Valida {
         return valor;
     }
 
+    public static double leerDoubleDesdeCero(String mensaje) {
+        double valor;
+
+        do {
+            System.out.print(mensaje + ": ");
+
+            while (!sc.hasNextDouble()) {
+                System.out.println("Ingrese un numero valido.");
+                sc.next();
+                System.out.print(mensaje + ": ");
+            }
+
+            valor = sc.nextDouble();
+            sc.nextLine();
+
+            if (valor < 0) {
+                System.out.println("El numero no puede ser negativo.");
+            }
+
+        } while (valor < 0);
+
+        return valor;
+    }
+
     public static String validarRespuestaSiNo(String mensaje) {
         String respuesta;
 
         do {
             System.out.println(mensaje);
-            respuesta = leerString(mensaje);
+            respuesta = leerString(mensaje).trim();
 
             if (!respuesta.equalsIgnoreCase("si") && !respuesta.equalsIgnoreCase("no")) {
                 System.out.println("Ingrese lo solicitado (si/no).");
